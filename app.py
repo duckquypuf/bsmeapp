@@ -21,8 +21,6 @@ events = {"football":[
 ],
 }
 
-#virat
-
 # School: list of players
 # structure can be changed
 players = [
