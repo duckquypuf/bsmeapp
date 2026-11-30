@@ -36,7 +36,11 @@ players = [
 app = Flask(__name__)
 @app.route('/')
 def home():
-    return render_template('index.html', schools=schools, football_standings=football)
+    return render_template(
+        'index.html',
+        schools=schools,
+        football_standings=events["football"],
+    )
 
 @app.route('/player', methods=['POST'])
 def player_view():
