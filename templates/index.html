@@ -9,6 +9,10 @@
 <body>
   <header>
     <h1>BSME App 2027</h1>
+    <div id="live-clock">
+      <span id="live-time">--:--:--</span>
+      <span id="live-date">Loading...</span>
+    </div>
   </header>
 
   <nav class="navbar">
@@ -97,5 +101,33 @@
         <h4>Time: 9:30AM <br> Location: Football Field 1</h4>
     </section>
   </main>
+
+  <script>
+    function updateLiveClock() {
+      const now = new Date();
+
+      const timeString = now.toLocaleTimeString('en-GB', {
+        timeZone: 'Asia/Bahrain',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+
+      const dateString = now.toLocaleDateString('en-GB', {
+        timeZone: 'Asia/Bahrain',
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+
+      document.getElementById('live-time').textContent = timeString;
+      document.getElementById('live-date').textContent = dateString;
+    }
+
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+  </script>
 </body>
 </html>

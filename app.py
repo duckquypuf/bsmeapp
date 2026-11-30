@@ -22,7 +22,7 @@ events = {"football":[
 }
 
 event_times = {
-   "football":1030,
+   1030:["football", "hockey"]
 }
 
 #virat
