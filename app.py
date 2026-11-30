@@ -21,6 +21,12 @@ events = {"football":[
 ],
 }
 
+event_times = {
+   1030:["football", "hockey"]
+}
+
+#virat
+
 # School: list of players
 # structure can be changed
 players = [
