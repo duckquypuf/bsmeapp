@@ -21,6 +21,7 @@ events = {"football":[
 ],
 }
 
+
 # School: list of players
 # structure can be changed
 players = [
