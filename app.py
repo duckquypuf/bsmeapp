@@ -10,7 +10,7 @@ schools = [
     {'name': 'Abdulrahman Kanoo International School', 'points': 6, 'position': 7},
 ]
 
-football = [
+events = {"football":[
     {'school': 'St. Christophers School', 'gf': 19, 'ga': 8, 'wins': 6, 'draws': 2, 'losses': 1, 'points': 20, 'position': 1},
     {'school': 'British School Bahrain', 'gf': 18, 'ga': 7, 'wins': 5, 'draws': 2, 'losses': 1, 'points': 17, 'position': 2},
     {'school': 'Bahrain Bayan School', 'gf': 13, 'ga': 11, 'wins': 4, 'draws': 1, 'losses': 3, 'points': 13, 'position': 3},
@@ -18,7 +18,8 @@ football = [
     {'school': 'Riffa Views International School', 'gf': 9, 'ga': 13, 'wins': 2, 'draws': 2, 'losses': 4, 'points': 8, 'position': 5},
     {'school': 'Nadeen School', 'gf': 7, 'ga': 15, 'wins': 1, 'draws': 3, 'losses': 4, 'points': 6, 'position': 6},
     {'school': 'Abdulrahman Kanoo International School', 'gf': 5, 'ga': 18, 'wins': 1, 'draws': 1, 'losses': 6, 'points': 4, 'position': 7},
-]
+],
+}
 
 # School: list of players
 # structure can be changed

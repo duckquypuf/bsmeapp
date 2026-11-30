@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BSME App 2027</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -13,9 +15,6 @@
     <div class="nav-links">
       <a href="#overall-section">Overall Performance</a>
       <a href="#football-section">Football</a>
-      <a href="#swimming-section">Swimming</a>
-      <a href="#track-section">Track</a>
-      <a href="#netball-section">Netball</a>
     </div>
   </nav>
 
@@ -23,9 +22,9 @@
     <section class="card-section">
       <h2>Track your child's progress here:</h2>
       <form class="player-selector" method="post" action="/player">
-        <label for="player-name">Enter Player Name</label>
+        <label for="player_name">Enter Player Name</label>
         <div class="input-group">
-          <input id="player_name" class="form-input" type="text" name="player_name">
+          <input id="player_name" class="form-input" type="text" name="player_name" placeholder="Player name" autocomplete="name">
           <button class="form-btn" type="submit">Search</button>
         </div>
       </form>
@@ -44,13 +43,13 @@
         <tbody>
           {% for school in schools %}
           <tr>
-            <td>{{ school.position }}</td>
-            <td>{{ school.name }}</td>
-            <td>{{ school.points }}</td>
+            <td data-label="Position">{{ school.position }}</td>
+            <td data-label="School">{{ school.name }}</td>
+            <td data-label="Points">{{ school.points }}</td>
           </tr>
           {% else %}
           <tr>
-            <td colspan="3">No sports activity data found for this player.</td>
+            <td colspan="3" class="empty-state">No sports activity data found for this player.</td>
           </tr>
           {% endfor %}
         </tbody>
@@ -75,18 +74,18 @@
         <tbody>
           {% for standing in football_standings %}
             <tr>
-              <td>{{ standing.position }}</td>
-              <td>{{ standing.school }}</td>
-              <td>{{ standing.gf }}</td>
-              <td>{{ standing.ga }}</td>
-              <td>{{ standing.wins }}</td>
-              <td>{{ standing.draws }}</td>
-              <td>{{ standing.losses }}</td>
-              <td>{{ standing.points }}</td>
+              <td data-label="Position">{{ standing.position }}</td>
+              <td data-label="School">{{ standing.school }}</td>
+              <td data-label="GF">{{ standing.gf }}</td>
+              <td data-label="GA">{{ standing.ga }}</td>
+              <td data-label="Wins">{{ standing.wins }}</td>
+              <td data-label="Draws">{{ standing.draws }}</td>
+              <td data-label="Losses">{{ standing.losses }}</td>
+              <td data-label="Points">{{ standing.points }}</td>
             </tr>
             {% else %}
             <tr>
-              <td colspan="8">No sports activity data found for this sport.</td>
+              <td colspan="8" class="empty-state">No sports activity data found for this sport.</td>
             </tr>
           {% endfor %}
         </tbody>

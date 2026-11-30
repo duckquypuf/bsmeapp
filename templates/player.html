@@ -18,7 +18,7 @@
   </nav>
 
   <main>
-    <section id="overall-section">
+    <section id="overall-section" class="card-section">
       <h2>{{ player_name }}'s BSME Performance</h2>
 
       <table class="sport-table">
@@ -34,15 +34,15 @@
         <tbody>
           {% for activity in activities %}
           <tr>
-            <td>{{ activity.sport }}</td>
-            <td>{{ activity.wins }}</td>
-            <td>{{ activity.losses }}</td>
-            <td>{{ activity.draws }}</td>
-            <td>{{ activity.points }}</td>
+            <td data-label="Sport">{{ activity.sport }}</td>
+            <td data-label="Wins">{{ activity.wins }}</td>
+            <td data-label="Losses">{{ activity.losses }}</td>
+            <td data-label="Draws">{{ activity.draws }}</td>
+            <td data-label="Points">{{ activity.points }}</td>
           </tr>
           {% else %}
           <tr>
-            <td colspan="5">No sports activity data found for this player.</td>
+            <td colspan="5" class="empty-state">No sports activity data found for this player.</td>
           </tr>
           {% endfor %}
         </tbody>
