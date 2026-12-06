@@ -55,7 +55,9 @@ const scheduleEvents = {
         { sport: 'Football', start: '10:00', end: '11:00', match: 'School A vs School B', pitch: 'Pitch 1' },
         { sport: 'Football', start: '11:30', end: '12:30', match: 'School C vs School D', pitch: 'Pitch 2' },
         { sport: 'Hockey', start: '11:00', end: '12:00', match: 'School A vs School C', pitch: 'Pitch 3' },
-        { sport: 'Basketball', start: '14:00', end: '15:30', match: 'School B vs School D', pitch: 'Court 1' }
+        { sport: 'Basketball', start: '14:00', end: '15:30', match: 'School B vs School D', pitch: 'Court 1'},
+        { sport: 'Hockey', start: '12:00', end: '13:30', match: 'School B vs School D', pitch: 'Court 1' },
+        { sport: 'Basketball', start: '12:00', end: '13:30', match: 'School B vs School D', pitch: 'Court 1' },
     ]
 };
 
