@@ -42,6 +42,7 @@ main {
     max-width: 1000px;
     margin: 0 auto;
     padding: 1.25rem 1rem;
+    animation: pageFadeIn 0.35s ease-out forwards;
 }
 
 h2 {
@@ -306,4 +307,222 @@ h3 {
     .card-section {
         padding: 0.75rem;
     }
+}
+
+body.page-exit main {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.22s ease-in, transform 0.22s ease-in;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.schedule-layout {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.mini-cal {
+    width: 250px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.mini-cal ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.month {
+    padding: 12px;
+    background: #ef4444;
+    color: #fff;
+    text-align: center;
+}
+
+.month ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.month ul li {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.month .prev,
+.month .next {
+    cursor: pointer;
+    padding: 2px 8px;
+    user-select: none;
+}
+
+.weekdays {
+    padding: 6px 0;
+    background: #ddd;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+}
+
+.days {
+    padding: 6px 0;
+    background: #eee;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.days li {
+    font-size: 12px;
+    color: #555;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.days li.active {
+    background: #ef4444;
+    color: #fff !important;
+    border-radius: 4px;
+}
+
+.timeline-wrapper {
+    flex: 1;
+    min-width: 280px;
+    overflow-x: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.timeline-board {
+    position: relative;
+    width: 1920px;
+}
+
+.timeline-header {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    background: #f8fafc;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.timeline-corner {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background: #f8fafc;
+    padding: 8px;
+    border-right: 1px solid #ddd;
+}
+
+.timeline-hours {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+}
+
+.timeline-hours span {
+    padding: 8px 4px;
+    border-left: 1px solid #eee;
+}
+
+.timeline-body {
+    position: relative;
+}
+
+.timeline-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    border-bottom: 1px solid #eee;
+    min-height: 64px;
+}
+
+.timeline-sport {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    background: #f8fafc;
+    border-right: 1px solid #ddd;
+}
+
+.timeline-track {
+    position: relative;
+    background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px);
+    background-size: calc(100% / 24) 100%;
+}
+
+.event-block {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.event-block.past {
+    opacity: 0.45;
+}
+
+.sport-football {
+    background: #ef4444;
+}
+
+.sport-hockey {
+    background: #00586f;
+}
+
+.sport-basketball {
+    background: #004657;
+}
+
+.timeline-tracks-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100px;
+    right: 0;
+    pointer-events: none;
+}
+
+#now-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ef4444;
+    z-index: 6;
 }
