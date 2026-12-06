@@ -1,48 +1,55 @@
-function updateLiveClock() {
-    const now = new Date();
+const TIME_ZONE = 'Asia/Bahrain';
+const MONTHS = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+];
 
-    const timeString = now.toLocaleTimeString('en-GB', {
-        timeZone: 'Asia/Bahrain',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true
-    });
-
-    const dateString = now.toLocaleDateString('en-GB', {
-        timeZone: 'Asia/Bahrain',
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-    });
-
-    document.getElementById('live-time').textContent = timeString;
-    document.getElementById('live-date').textContent = dateString;
-}
-
-updateLiveClock();
-setInterval(updateLiveClock, 1000);
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href && href.startsWith('/') && href !== window.location.pathname) {
-            e.preventDefault();
-            document.body.classList.add('page-exit');
-            setTimeout(() => {
-                window.location.href = href;
-            }, 220);
-        }
-    });
+const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: TIME_ZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
 });
 
-const getBahrainNow = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Bahrain' }));
-const fmtKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const toMins = t => t.split(':').map(Number).reduce((h, m) => h * 60 + m);
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: TIME_ZONE,
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+});
+
+/* Live Clock */
+function updateLiveClock() {
+    const now = new Date();
+    const timeEl = document.getElementById('live-time');
+    const dateEl = document.getElementById('live-date');
+
+    if (timeEl) timeEl.textContent = timeFormatter.format(now);
+    if (dateEl) dateEl.textContent = dateFormatter.format(now);
+}
+
+/* Date & Time Helpers */
+function getBahrainNow() {
+    return new Date(new Date().toLocaleString('en-US', { timeZone: TIME_ZONE }));
+}
+
+function formatDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+function toMinutes(timeStr) {
+    const [hours, minutes] = timeStr.split(':').map(Number);
+    return hours * 60 + minutes;
+}
 
 const today = getBahrainNow();
-const todayKey = fmtKey(today);
+const todayKey = formatDateKey(today);
+
 const scheduleEvents = {
     [todayKey]: [
         { sport: 'Football', start: '10:00', end: '11:00', match: 'School A vs School B', pitch: 'Pitch 1' },
@@ -52,77 +59,174 @@ const scheduleEvents = {
     ]
 };
 
-let viewYear = today.getFullYear(), viewMonth = today.getMonth(), selectedKey = todayKey;
+let viewYear = today.getFullYear();
+let viewMonth = today.getMonth();
+let selectedKey = todayKey;
 
+/* Mini Calendar */
 function renderCalendar() {
     const daysEl = document.getElementById('cal-days');
-    if (!daysEl) return;
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    document.getElementById('cal-month-year').innerHTML = `${months[viewMonth]}<br><span style="font-size:12px">${viewYear}</span>`;
-    daysEl.innerHTML = '';
-    const firstDay = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+    const monthYearEl = document.getElementById('cal-month-year');
+    if (!daysEl || !monthYearEl) return;
+
+    monthYearEl.innerHTML = `${MONTHS[viewMonth]}<br><span style="font-size:12px">${viewYear}</span>`;
+
+    const firstDayOffset = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
     const totalDays = new Date(viewYear, viewMonth + 1, 0).getDate();
-    for (let i = 0; i < firstDay; i++) daysEl.innerHTML += '<li></li>';
-    for (let d = 1; d <= totalDays; d++) {
-        const key = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const li = document.createElement('li');
-        li.textContent = d;
-        if (key === selectedKey) li.classList.add('active');
-        li.onclick = () => { selectedKey = key; renderCalendar(); renderTimeline(); };
-        daysEl.appendChild(li);
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < firstDayOffset; i++) {
+        fragment.appendChild(document.createElement('li'));
     }
+
+    for (let day = 1; day <= totalDays; day++) {
+        const dateKey = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const li = document.createElement('li');
+        li.textContent = day;
+
+        if (dateKey === selectedKey) {
+            li.classList.add('active');
+        }
+
+        li.addEventListener('click', () => {
+            selectedKey = dateKey;
+            renderCalendar();
+            renderTimeline();
+        });
+
+        fragment.appendChild(li);
+    }
+
+    daysEl.replaceChildren(fragment);
+}
+
+/* Event Timeline */
+function renderHoursHeader() {
+    const hoursEl = document.getElementById('timeline-hours');
+    if (!hoursEl || hoursEl.children.length > 0) return;
+
+    const fragment = document.createDocumentFragment();
+    for (let h = 0; h < 24; h++) {
+        const span = document.createElement('span');
+        span.textContent = `${String(h).padStart(2, '0')}:00`;
+        fragment.appendChild(span);
+    }
+    hoursEl.appendChild(fragment);
+}
+
+function createEventBlock(ev) {
+    const startMins = toMinutes(ev.start);
+    const endMins = toMinutes(ev.end);
+
+    const block = document.createElement('div');
+    block.className = `event-block sport-${ev.sport.toLowerCase()}`;
+    block.dataset.end = ev.end;
+    block.style.left = `${(startMins / 1440) * 100}%`;
+    block.style.width = `${((endMins - startMins) / 1440) * 100}%`;
+
+    const title = document.createElement('strong');
+    title.textContent = ev.match;
+
+    const meta = document.createElement('span');
+    meta.textContent = `${ev.start}-${ev.end} • ${ev.pitch}`;
+
+    block.append(title, meta);
+    return block;
 }
 
 function renderTimeline() {
     const hoursEl = document.getElementById('timeline-hours');
+    const headingEl = document.getElementById('schedule-heading');
     if (!hoursEl) return;
-    document.getElementById('schedule-heading').textContent = `Sports Event Schedule (${selectedKey})`;
-    if (!hoursEl.children.length) {
-        for (let h = 0; h < 24; h++) hoursEl.innerHTML += `<span>${String(h).padStart(2, '0')}:00</span>`;
+
+    if (headingEl) {
+        headingEl.textContent = `Sports Event Schedule (${selectedKey})`;
     }
-    document.querySelectorAll('.timeline-track').forEach(t => t.innerHTML = '');
-    (scheduleEvents[selectedKey] || []).forEach(ev => {
-        const track = document.querySelector(`.timeline-track[data-sport="${ev.sport}"]`);
-        if (!track) return;
-        const b = document.createElement('div');
-        b.className = `event-block sport-${ev.sport.toLowerCase()}`;
-        b.dataset.end = ev.end;
-        b.style.left = `${(toMins(ev.start) / 1440) * 100}%`;
-        b.style.width = `${((toMins(ev.end) - toMins(ev.start)) / 1440) * 100}%`;
-        b.innerHTML = `<strong>${ev.match}</strong><span>${ev.start}-${ev.end} • ${ev.pitch}</span>`;
-        track.appendChild(b);
+
+    renderHoursHeader();
+
+    document.querySelectorAll('.timeline-track').forEach(track => {
+        track.replaceChildren();
     });
+
+    const events = scheduleEvents[selectedKey] || [];
+    events.forEach(ev => {
+        const track = document.querySelector(`.timeline-track[data-sport="${ev.sport}"]`);
+        if (track) {
+            track.appendChild(createEventBlock(ev));
+        }
+    });
+
     updateNowLine();
 }
 
 function updateNowLine() {
     const line = document.getElementById('now-line');
     if (!line) return;
-    line.style.display = selectedKey === todayKey ? 'block' : 'none';
+
+    const isToday = selectedKey === todayKey;
+    line.style.display = isToday ? 'block' : 'none';
+
     const now = getBahrainNow();
-    const curMins = now.getHours() * 60 + now.getMinutes();
-    line.style.left = `${(curMins / 1440) * 100}%`;
-    document.querySelectorAll('.event-block').forEach(b => b.classList.toggle('past', curMins > toMins(b.dataset.end)));
+    const currentMins = now.getHours() * 60 + now.getMinutes();
+    line.style.left = `${(currentMins / 1440) * 100}%`;
+
+    document.querySelectorAll('.event-block').forEach(block => {
+        const endMins = toMinutes(block.dataset.end);
+        block.classList.toggle('past', isToday && currentMins > endMins);
+    });
 }
 
-document.getElementById('cal-prev')?.addEventListener('click', () => { if (--viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar(); });
-document.getElementById('cal-next')?.addEventListener('click', () => { if (++viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar(); });
+/* Page / Tab Navigation */
+const TAB_IDS = ['overall', 'football', 'schedule'];
+
+function showPage(pageName) {
+    const targetId = TAB_IDS.includes(pageName) ? pageName : 'overall';
+
+    TAB_IDS.forEach(id => {
+        const section = document.getElementById(id);
+        if (section) {
+            section.hidden = id !== targetId;
+        }
+    });
+
+    document.querySelectorAll('.nav-links button[data-page]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === targetId);
+    });
+
+    localStorage.setItem('bsmeActivePage', targetId);
+}
+
+/* Initialization */
+document.getElementById('cal-prev')?.addEventListener('click', () => {
+    if (--viewMonth < 0) {
+        viewMonth = 11;
+        viewYear--;
+    }
+    renderCalendar();
+});
+
+document.getElementById('cal-next')?.addEventListener('click', () => {
+    if (++viewMonth > 11) {
+        viewMonth = 0;
+        viewYear++;
+    }
+    renderCalendar();
+});
+
+document.querySelector('.nav-links')?.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-page]');
+    if (btn) {
+        showPage(btn.dataset.page);
+    }
+});
+
+updateLiveClock();
+setInterval(updateLiveClock, 1000);
+
 renderCalendar();
 renderTimeline();
 setInterval(updateNowLine, 10000);
 
-function showPage(name) {
-    const navPage = name === "subject" ? "questions" : name;
-
-    document.querySelectorAll("section").forEach(sec => {
-        sec.hidden = sec.id !== name;
-    });
-    document.querySelectorAll("nav button").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.page === navPage);
-    });
-    localStorage.setItem("activePage", name);
-}
-
-document.querySelector("nav").addEventListener("click", e => {
-    if (e.target.dataset.page) showPage(e.target.dataset.page);
-});
+const savedPage = localStorage.getItem('bsmeActivePage');
+showPage(savedPage || 'overall');
