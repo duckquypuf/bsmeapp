@@ -65,43 +65,6 @@ let viewYear = today.getFullYear();
 let viewMonth = today.getMonth();
 let selectedKey = todayKey;
 
-/* Mini Calendar */
-function renderCalendar() {
-    const daysEl = document.getElementById('cal-days');
-    const monthYearEl = document.getElementById('cal-month-year');
-    if (!daysEl || !monthYearEl) return;
-
-    monthYearEl.innerHTML = `${MONTHS[viewMonth]}<br><span style="font-size:12px">${viewYear}</span>`;
-
-    const firstDayOffset = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
-    const totalDays = new Date(viewYear, viewMonth + 1, 0).getDate();
-    const fragment = document.createDocumentFragment();
-
-    for (let i = 0; i < firstDayOffset; i++) {
-        fragment.appendChild(document.createElement('li'));
-    }
-
-    for (let day = 1; day <= totalDays; day++) {
-        const dateKey = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const li = document.createElement('li');
-        li.textContent = day;
-
-        if (dateKey === selectedKey) {
-            li.classList.add('active');
-        }
-
-        li.addEventListener('click', () => {
-            selectedKey = dateKey;
-            renderCalendar();
-            renderTimeline();
-        });
-
-        fragment.appendChild(li);
-    }
-
-    daysEl.replaceChildren(fragment);
-}
-
 /* Event Timeline */
 function renderHoursHeader() {
     const hoursEl = document.getElementById('timeline-hours');
@@ -199,23 +162,6 @@ function showPage(pageName) {
     localStorage.setItem('bsmeActivePage', targetId);
 }
 
-/* Initialization */
-document.getElementById('cal-prev')?.addEventListener('click', () => {
-    if (--viewMonth < 0) {
-        viewMonth = 11;
-        viewYear--;
-    }
-    renderCalendar();
-});
-
-document.getElementById('cal-next')?.addEventListener('click', () => {
-    if (++viewMonth > 11) {
-        viewMonth = 0;
-        viewYear++;
-    }
-    renderCalendar();
-});
-
 document.querySelector('.nav-links')?.addEventListener('click', e => {
     const btn = e.target.closest('button[data-page]');
     if (btn) {
@@ -226,7 +172,6 @@ document.querySelector('.nav-links')?.addEventListener('click', e => {
 updateLiveClock();
 setInterval(updateLiveClock, 1000);
 
-renderCalendar();
 renderTimeline();
 setInterval(updateNowLine, 10000);
 
