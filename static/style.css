@@ -444,7 +444,7 @@ h3 {
     bottom: 0;
     width: 2px;
     background: var(--school-red);
-    z-index: 6;
+    z-index: 3;
 }
 
 /* Responsive Breakpoints */
