@@ -17,14 +17,16 @@
 
   <nav class="navbar">
     <div class="nav-links">
-      <button data-page="overall">Overall Performance</button>
-      <button data-page="football">Football</button>
-      <button data-page="schedule">Schedule</button>
+      <form class="back-button" method="post" action="/">
+        <div class="input-group">
+          <button class="form-btn" type="submit">Back</button>
+        </div>
+      </form>
     </div>
   </nav>
 
   <main>
-    <section id="overall" class="card-section">
+    <section class="card-section">
       <h2>{{ player_name }}'s BSME Performance</h2>
 
       <table class="sport-table">

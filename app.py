@@ -39,7 +39,7 @@ players = [
 
 app = Flask(__name__)
 
-@app.route('/')
+@app.route('/', methods=["GET","POST"])
 def home():
     return render_template(
         'index.html',
@@ -77,7 +77,7 @@ def player_view():
   ]
 
   return render_template(
-      'player.html', player_name=player_name, activities=activities
+      'player.html', player_name=player_name, activities=activities,
   )
 
 if __name__ == '__main__':
