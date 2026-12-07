@@ -52,6 +52,8 @@ header {
     color: #fff;
     text-align: center;
     padding: 1.25rem 1rem;
+    display: flex;
+    justify-content: space-between;
 }
 
 header h1 {
