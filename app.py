@@ -21,6 +21,14 @@ events = {"football":[
 ],
 }
 
+<<<<<<< HEAD
+=======
+event_times = {
+   1030:["football", "hockey"]
+}
+
+#virat
+>>>>>>> 27d7dbe836252f91135b4ee864585c594bbcef01
 
 # School: list of players
 # structure can be changed
@@ -35,12 +43,32 @@ players = [
 ]
 
 app = Flask(__name__)
+
 @app.route('/')
 def home():
     return render_template(
         'index.html',
         schools=schools,
         football_standings=events["football"],
+        active_page='overall',
+    )
+
+@app.route('/football')
+def football():
+    return render_template(
+        'index.html',
+        schools=schools,
+        football_standings=events["football"],
+        active_page='football',
+    )
+
+@app.route('/schedule')
+def schedule():
+    return render_template(
+        'index.html',
+        schools=schools,
+        football_standings=events["football"],
+        active_page='schedule',
     )
 
 @app.route('/player', methods=['POST'])
@@ -59,4 +87,3 @@ def player_view():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5001, debug=True)
-
