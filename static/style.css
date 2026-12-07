@@ -1,13 +1,16 @@
 :root {
     --school-blue: #00586f;
+    --school-blue-dark: #004657;
     --school-red: #db0032;
     --school-red-hover: #b8002a;
-    --school-blue-dark: #004657;
     --text-muted: #64748b;
     --border-color: #e2e8f0;
 }
 
-* {
+/* Reset & Base */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -19,18 +22,36 @@ html {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    margin: 0 auto;
     min-width: 320px;
+    margin: 0 auto;
     background: #f5f7f9;
     color: #1e293b;
 }
 
+body.page-exit main {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.22s ease-in, transform 0.22s ease-in;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header & Live Clock */
 header {
     background-color: var(--school-red);
-    color: white;
+    color: #fff;
     text-align: center;
     padding: 1.25rem 1rem;
-    margin: 0 auto;
 }
 
 header h1 {
@@ -38,34 +59,28 @@ header h1 {
     letter-spacing: 0.5px;
 }
 
-main {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 1.25rem 1rem;
+#live-clock {
+    margin-top: 0.35rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    opacity: 0.92;
 }
 
-h2 {
-    text-align: center;
-    color: var(--school-blue);
-    margin-bottom: 1.25rem;
-    font-size: 1.4rem;
+#live-time {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
-h3 {
-    color: var(--school-blue);
-    margin-bottom: 1rem;
-    font-size: 1.25rem;
-    border-bottom: 2px solid var(--school-red);
-    padding-bottom: 0.4rem;
-    display: inline-block;
-}
-
+/* Navigation */
 .navbar {
-    padding: 0.55rem 1rem;
-    background: var(--school-blue);
-    z-index: 100;
     position: sticky;
     top: 0;
+    z-index: 100;
+    padding: 0.55rem 1rem;
+    background: var(--school-blue);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
 }
 
@@ -77,31 +92,60 @@ h3 {
     gap: 0.35rem;
 }
 
-.nav-links a {
-    color: white;
-    text-decoration: none;
+.nav-links button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: inherit;
     font-weight: 600;
     font-size: 0.9rem;
     padding: 0.55rem 0.75rem;
     border-radius: 6px;
     white-space: nowrap;
+    cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links button:hover,
+.nav-links button.active {
     background-color: var(--school-blue-dark);
 }
 
+/* Main Content & Typography */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem;
+    animation: pageFadeIn 0.35s ease-out forwards;
+}
+
+h2 {
+    text-align: center;
+    color: var(--school-blue);
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+}
+
+h3 {
+    display: inline-block;
+    color: var(--school-blue);
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--school-red);
+}
+
 .card-section {
-    background: white;
+    background: #fff;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 1.75rem;
     margin-bottom: 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    border: 1px solid var(--border-color);
     scroll-margin-top: 4.5rem;
 }
 
+/* Player Selector & Form Controls */
 .player-selector {
     display: flex;
     flex-direction: column;
@@ -138,7 +182,7 @@ h3 {
 
 .form-btn {
     background-color: var(--school-red);
-    color: white;
+    color: #fff;
     font-weight: bold;
     font-size: 1rem;
     padding: 0.75rem 1.5rem;
@@ -152,6 +196,7 @@ h3 {
     background-color: var(--school-red-hover);
 }
 
+/* Sport Table */
 .sport-table {
     width: 100%;
     border-collapse: collapse;
@@ -159,16 +204,16 @@ h3 {
     font-size: 0.95rem;
 }
 
-.sport-table tbody td {
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
 .sport-table thead th {
     padding: 0.85rem 1rem;
     background: #eef4f7;
     color: var(--school-blue);
     border-bottom: 2px solid var(--border-color);
+}
+
+.sport-table tbody td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .sport-table tbody tr:nth-child(even) {
@@ -179,6 +224,225 @@ h3 {
     background-color: #eef4f7;
 }
 
+/* Schedule & Mini Calendar */
+.schedule-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.mini-cal {
+    width: 250px;
+    flex-shrink: 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.mini-cal ul {
+    list-style: none;
+}
+
+.month {
+    padding: 12px;
+    background: var(--school-red);
+    color: #fff;
+    text-align: center;
+}
+
+.month ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.month ul li {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.month .prev,
+.month .next {
+    cursor: pointer;
+    padding: 2px 8px;
+    user-select: none;
+}
+
+.weekdays,
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    padding: 6px 0;
+}
+
+.weekdays {
+    background: #ddd;
+    font-size: 11px;
+    color: #666;
+}
+
+.days {
+    background: #eee;
+}
+
+.days li {
+    font-size: 12px;
+    color: #555;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.days li.active {
+    background: var(--school-red);
+    color: #fff;
+    border-radius: 4px;
+}
+
+/* Timeline */
+.timeline-wrapper {
+    flex: 1;
+    min-width: 280px;
+    overflow-x: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.timeline-board {
+    position: relative;
+    width: 3380px;
+}
+
+.timeline-header {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.timeline-corner {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background: #f8fafc;
+    padding: 8px;
+    border-right: 1px solid #ddd;
+}
+
+.timeline-hours {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.35) 1px, transparent 1px),
+        linear-gradient(to right, rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+    background-size:
+        calc(100% / 24) 100%,
+        calc(100% / 48) 100%;
+    background-repeat: repeat-x;
+}
+.timeline-hours span {
+    padding: 8px 4px;
+    border-left: 1px solid #eee;
+}
+
+.timeline-body {
+    position: relative;
+}
+
+.timeline-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    min-height: 64px;
+    border-bottom: 1px solid #eee;
+}
+
+.timeline-sport {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    background: #f8fafc;
+    border-right: 1px solid #ddd;
+}
+
+.timeline-track {
+    position: relative;
+    min-height: 64px;
+    background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px);
+    background-size: calc(100% / 24) 100%;
+}
+
+.event-block {
+    --start: 0;
+    --duration: 2;
+
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: calc((var(--start) / 24) * 100% + 2px);
+    width: calc((var(--duration) / 24) * 100% - 4px);
+    min-width: 44px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* vertical center */
+    align-items: center;     /* horizontal center */
+    text-align: center;      /* center multi-line text */
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    box-sizing: border-box;
+}
+.event-block.past {
+    opacity: 0.45;
+}
+
+.sport-football {
+    background: var(--school-red);
+}
+
+.sport-hockey {
+    background: var(--school-blue);
+}
+
+.sport-basketball {
+    background: var(--school-blue-dark);
+}
+
+.timeline-tracks-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100px;
+    right: 0;
+    pointer-events: none;
+}
+
+#now-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--school-red);
+    z-index: 6;
+}
+
+/* Responsive Breakpoints */
 @media (max-width: 700px) {
     header {
         padding: 1rem;
@@ -216,10 +480,10 @@ h3 {
         display: none;
     }
 
-    .nav-links a {
+    .nav-links button {
         flex: 0 0 auto;
         min-height: 44px;
-        display: flex;
+        display: inline-flex;
         align-items: center;
         padding: 0.5rem 0.65rem;
     }
@@ -242,6 +506,10 @@ h3 {
         width: 100%;
     }
 
+    .mini-cal {
+        width: 100%;
+    }
+
     .sport-table,
     .sport-table tbody {
         display: block;
@@ -258,11 +526,11 @@ h3 {
         border: 1px solid var(--border-color);
         border-radius: 8px;
         overflow: hidden;
-        background: white;
+        background: #fff;
     }
 
     .sport-table tbody tr:nth-child(even) {
-        background: white;
+        background: #fff;
     }
 
     .sport-table tbody td {

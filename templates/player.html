@@ -5,15 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ player_name }}'s Performance | BSME 2027</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    main {
+      animation: pageFadeIn 0.35s ease-out forwards;
+    }
+    body.page-exit main {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.22s ease-in, transform 0.22s ease-in;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
   <header>
     <h1>BSME App 2027</h1>
+    <div id="live-clock">
+      <span id="live-time">--:--:--</span>
+      <span id="live-date">Loading...</span>
+    </div>
   </header>
 
   <nav class="navbar">
     <div class="nav-links">
-      <a href="/">Home</a>
+      <a href="/">Overall Performance</a>
+      <a href="/football">Football</a>
+      <a href="/schedule">Schedule</a>
     </div>
   </nav>
 
@@ -49,5 +69,46 @@
       </table>
     </section>
   </main>
+
+  <script>
+    function updateLiveClock() {
+      const now = new Date();
+
+      const timeString = now.toLocaleTimeString('en-GB', {
+        timeZone: 'Asia/Bahrain',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+
+      const dateString = now.toLocaleDateString('en-GB', {
+        timeZone: 'Asia/Bahrain',
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+
+      document.getElementById('live-time').textContent = timeString;
+      document.getElementById('live-date').textContent = dateString;
+    }
+
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('/') && href !== window.location.pathname) {
+          e.preventDefault();
+          document.body.classList.add('page-exit');
+          setTimeout(() => {
+            window.location.href = href;
+          }, 220);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
