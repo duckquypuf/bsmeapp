@@ -52,8 +52,6 @@ header {
     color: #fff;
     text-align: center;
     padding: 1.25rem 1rem;
-    justify-content: space-between;
-    align-items: center;
 }
 
 header h1 {
@@ -226,6 +224,41 @@ h3 {
     background-color: #eef4f7;
 }
 
+/* Top 3 Overall & Football Schools Highlighting */
+#overall .sport-table tbody tr:nth-child(1),
+#football .sport-table tbody tr:nth-child(1) {
+    background-color: #fef08a; /* Soft Gold */
+    font-weight: 700;
+}
+
+#overall .sport-table tbody tr:nth-child(2),
+#football .sport-table tbody tr:nth-child(2) {
+    background-color: #e2e8f0; /* Soft Silver */
+    font-weight: 700;
+}
+
+#overall .sport-table tbody tr:nth-child(3),
+#football .sport-table tbody tr:nth-child(3) {
+    background-color: #fed7aa; /* Soft Bronze */
+    font-weight: 700;
+}
+
+/* Keep the top 3 colors visible when hovering over them */
+#overall .sport-table tbody tr:nth-child(1):hover,
+#football .sport-table tbody tr:nth-child(1):hover {
+    background-color: #fde047;
+}
+
+#overall .sport-table tbody tr:nth-child(2):hover,
+#football .sport-table tbody tr:nth-child(2):hover {
+    background-color: #cbd5e1;
+}
+
+#overall .sport-table tbody tr:nth-child(3):hover,
+#football .sport-table tbody tr:nth-child(3):hover {
+    background-color: #fdba74;
+}
+
 /* Schedule & Mini Calendar */
 .schedule-layout {
     display: flex;
@@ -316,15 +349,13 @@ h3 {
 }
 
 .timeline-board {
-    --hours: 24;
     position: relative;
-    min-width: 100%;
-    width: calc(100px + var(--hours) * 132.5px);
+    width: 3380px;
 }
 
 .timeline-header {
     display: grid;
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 200px 1fr;
     background: #ffffff;
     border-bottom: 1px solid #ddd;
     font-size: 0.8rem;
@@ -342,13 +373,13 @@ h3 {
 
 .timeline-hours {
     display: grid;
-    grid-template-columns: repeat(var(--hours), 1fr);
+    grid-template-columns: repeat(24, 1fr);
     background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(to right, rgba(0, 0, 0, 0.35) 1px, transparent 1px),
         linear-gradient(to right, rgba(0, 0, 0, 0.14) 1px, transparent 1px);
     background-size:
-        calc(100% / var(--hours)) 100%,
-        calc(100% / (var(--hours) * 2)) 100%;
+        calc(100% / 24) 100%,
+        calc(100% / 48) 100%;
     background-repeat: repeat-x;
 }
 .timeline-hours span {
@@ -362,7 +393,7 @@ h3 {
 
 .timeline-row {
     display: grid;
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 200px 1fr;
     min-height: 64px;
     border-bottom: 1px solid #eee;
 }
@@ -384,13 +415,13 @@ h3 {
     position: relative;
     min-height: 64px;
     background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px);
-    background-size: calc(100% / var(--hours)) 100%;
+    background-size: calc(100% / 24) 100%;
 }
 
 .event-block {
     --start: 0;
     --duration: 2;
-    cursor: pointer;
+
     position: absolute;
     top: 2px;
     bottom: 2px;
@@ -404,19 +435,13 @@ h3 {
     line-height: 1.25;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;     
-    text-align: center;      
+    justify-content: center; /* vertical center */
+    align-items: center;     /* horizontal center */
+    text-align: center;      /* center multi-line text */
     overflow: hidden;
     box-sizing: border-box;
     border: 1.5px solid rgba(255, 255, 255, 0.4);
     box-sizing: border-box;
-    transition: filter 0.2s ease;
-    cursor: pointer;
-}
-.event-block:hover {
-  filter: brightness(0.85);
-  transform: scale(1.02);
 }
 .event-block.past {
     opacity: 0.45;
@@ -449,7 +474,7 @@ h3 {
     bottom: 0;
     width: 2px;
     background: var(--school-red);
-    z-index: 3;
+    z-index: 6;
 }
 
 /* Responsive Breakpoints */
