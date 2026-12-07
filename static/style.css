@@ -405,6 +405,8 @@ h3 {
     text-align: center;      /* center multi-line text */
     overflow: hidden;
     box-sizing: border-box;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    box-sizing: border-box;
 }
 .event-block.past {
     opacity: 0.45;

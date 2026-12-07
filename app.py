@@ -21,11 +21,14 @@ events = {"football":[
 ],
 }
 
+<<<<<<< HEAD
+=======
 event_times = {
    1030:["football", "hockey"]
 }
 
 #virat
+>>>>>>> 27d7dbe836252f91135b4ee864585c594bbcef01
 
 # School: list of players
 # structure can be changed
