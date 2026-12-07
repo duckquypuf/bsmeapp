@@ -1,4 +1,16 @@
 const TIME_ZONE = 'Asia/Bahrain';
+const TIMELINE_START_HOUR = 8;
+const TIMELINE_END_HOUR = 18;
+
+const TIMELINE_START_MINS = TIMELINE_START_HOUR * 60;
+const TIMELINE_END_MINS = TIMELINE_END_HOUR * 60;
+const TIMELINE_RANGE_MINS = TIMELINE_END_MINS - TIMELINE_START_MINS;
+const TIMELINE_HOURS = TIMELINE_END_HOUR - TIMELINE_START_HOUR;
+
+function minsToPercent(mins) {
+    return ((mins - TIMELINE_START_MINS) / TIMELINE_RANGE_MINS) * 100;
+}
+
 const MONTHS = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'
@@ -70,8 +82,12 @@ function renderHoursHeader() {
     const hoursEl = document.getElementById('timeline-hours');
     if (!hoursEl || hoursEl.children.length > 0) return;
 
+    // Tell the CSS how many hour columns there are
+    document.querySelector('.timeline-board')
+        ?.style.setProperty('--hours', TIMELINE_HOURS);
+
     const fragment = document.createDocumentFragment();
-    for (let h = 0; h < 24; h++) {
+    for (let h = TIMELINE_START_HOUR; h < TIMELINE_END_HOUR; h++) {
         const span = document.createElement('span');
         span.textContent = `${String(h).padStart(2, '0')}:00`;
         fragment.appendChild(span);
@@ -83,11 +99,18 @@ function createEventBlock(ev) {
     const startMins = toMinutes(ev.start);
     const endMins = toMinutes(ev.end);
 
+    // Skip events entirely outside the visible range
+    if (endMins <= TIMELINE_START_MINS || startMins >= TIMELINE_END_MINS) return null;
+
+    // Clamp events that partly overflow the range
+    const visibleStart = Math.max(startMins, TIMELINE_START_MINS);
+    const visibleEnd = Math.min(endMins, TIMELINE_END_MINS);
+
     const block = document.createElement('div');
     block.className = `event-block sport-${ev.sport.toLowerCase()}`;
     block.dataset.end = ev.end;
-    block.style.left = `${(startMins / 1440) * 100}%`;
-    block.style.width = `${((endMins - startMins) / 1440) * 100}%`;
+    block.style.left = `${minsToPercent(visibleStart)}%`;
+    block.style.width = `${((visibleEnd - visibleStart) / TIMELINE_RANGE_MINS) * 100}%`;
 
     const title = document.createElement('strong');
     title.textContent = ev.match;
@@ -117,9 +140,8 @@ function renderTimeline() {
     const events = scheduleEvents[selectedKey] || [];
     events.forEach(ev => {
         const track = document.querySelector(`.timeline-track[data-sport="${ev.sport}"]`);
-        if (track) {
-            track.appendChild(createEventBlock(ev));
-        }
+        const block = track && createEventBlock(ev);
+        if (block) track.appendChild(block);
     });
 
     updateNowLine();
@@ -129,12 +151,13 @@ function updateNowLine() {
     const line = document.getElementById('now-line');
     if (!line) return;
 
-    const isToday = selectedKey === todayKey;
-    line.style.display = isToday ? 'block' : 'none';
-
     const now = getBahrainNow();
     const currentMins = now.getHours() * 60 + now.getMinutes();
-    line.style.left = `${(currentMins / 1440) * 100}%`;
+    const isToday = selectedKey === todayKey;
+    const inRange = currentMins >= TIMELINE_START_MINS && currentMins <= TIMELINE_END_MINS;
+
+    line.style.display = isToday && inRange ? 'block' : 'none';
+    line.style.left = `${minsToPercent(currentMins)}%`;
 
     document.querySelectorAll('.event-block').forEach(block => {
         const endMins = toMinutes(block.dataset.end);

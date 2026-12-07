@@ -317,8 +317,10 @@ h3 {
 }
 
 .timeline-board {
+    --hours: 24;
     position: relative;
-    width: 3380px;
+    min-width: 100%;
+    width: calc(200px + var(--hours) * 132.5px);
 }
 
 .timeline-header {
@@ -341,13 +343,13 @@ h3 {
 
 .timeline-hours {
     display: grid;
-    grid-template-columns: repeat(24, 1fr);
+    grid-template-columns: repeat(var(--hours), 1fr);
     background-image:
         linear-gradient(to right, rgba(0, 0, 0, 0.35) 1px, transparent 1px),
         linear-gradient(to right, rgba(0, 0, 0, 0.14) 1px, transparent 1px);
     background-size:
-        calc(100% / 24) 100%,
-        calc(100% / 48) 100%;
+        calc(100% / var(--hours)) 100%,
+        calc(100% / (var(--hours) * 2)) 100%;
     background-repeat: repeat-x;
 }
 .timeline-hours span {
@@ -383,7 +385,7 @@ h3 {
     position: relative;
     min-height: 64px;
     background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px);
-    background-size: calc(100% / 24) 100%;
+    background-size: calc(100% / var(--hours)) 100%;
 }
 
 .event-block {
