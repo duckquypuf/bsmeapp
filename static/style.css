@@ -435,13 +435,12 @@ h3 {
     line-height: 1.25;
     display: flex;
     flex-direction: column;
-    justify-content: center; /* vertical center */
-    align-items: center;     /* horizontal center */
-    text-align: center;      /* center multi-line text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
     overflow: hidden;
     box-sizing: border-box;
     border: 1.5px solid rgba(255, 255, 255, 0.4);
-    box-sizing: border-box;
 }
 .event-block.past {
     opacity: 0.45;
@@ -609,4 +608,284 @@ h3 {
     .card-section {
         padding: 0.75rem;
     }
+}
+
+/* =========================================================
+   more lichess inspiration
+   ========================================================= */
+
+.school-trigger {
+    color: var(--school-blue);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1.5px dashed rgba(0, 88, 111, 0.45);
+    padding-bottom: 1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+}
+
+.school-trigger:hover,
+.school-trigger:focus {
+    color: var(--school-red);
+    border-bottom-color: var(--school-red);
+}
+
+.school-hover-card {
+    position: absolute;
+    z-index: 999;
+    width: 295px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid var(--school-red);
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    animation: popoverFade 0.14s ease-out;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.school-hover-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22);
+}
+
+@keyframes popoverFade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hover-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hover-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--school-blue);
+    line-height: 1.25;
+}
+
+.hover-card-rank {
+    background: var(--school-blue);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.hover-card-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.5rem;
+    margin-bottom: 0.65rem;
+    text-align: center;
+}
+
+.hover-metric-val {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.hover-metric-lbl {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.hover-card-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    margin-bottom: 0.7rem;
+}
+
+.hover-card-row {
+    display: flex;
+    justify-content: space-between;
+    color: #334155;
+}
+
+.hover-card-row span:first-child {
+    color: var(--text-muted);
+}
+
+.hover-card-cta {
+    display: block;
+    text-align: center;
+    background: #eef4f7;
+    color: var(--school-blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.45rem;
+    border-radius: 5px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.school-hover-card:hover .hover-card-cta {
+    background: var(--school-red);
+    color: #fff;
+}
+
+/* Full School Profile Page (school.html) */
+.nav-link-btn {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+    background: var(--school-blue-dark);
+}
+
+.school-profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.school-profile-title {
+    text-align: left;
+    margin: 0.35rem 0 0 0;
+    font-size: 1.55rem;
+}
+
+.rank-badge {
+    display: inline-block;
+    background: var(--school-red);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.school-total-points {
+    text-align: right;
+    background: #eef4f7;
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.points-value {
+    display: block;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--school-blue);
+    line-height: 1.1;
+}
+
+.points-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.stat-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.85rem;
+}
+
+.stat-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.9rem;
+    text-align: center;
+}
+
+.stat-box-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.stat-box-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.activity-feed {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.92rem;
+}
+
+.activity-sport-tag {
+    display: inline-block;
+    background: var(--school-blue);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+}
+
+.activity-result {
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+}
+
+.result-win {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.result-loss {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.result-played {
+    background: #e2e8f0;
+    color: #334155;
 }
