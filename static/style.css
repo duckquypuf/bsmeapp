@@ -349,8 +349,18 @@ h3 {
 }
 
 .timeline-board {
+    --label-w: 120px;
+    --hour-w: 140px;
+    --hours: 10;
     position: relative;
-    width: 3380px;
+    width: 100%;
+    min-width: calc(var(--label-w) + var(--hours) * var(--hour-w));
+}
+
+.timeline-header,
+.timeline-row {
+    display: grid;
+    grid-template-columns: var(--label-w) 1fr;
 }
 
 .timeline-header {
@@ -373,13 +383,13 @@ h3 {
 
 .timeline-hours {
     display: grid;
-    grid-template-columns: repeat(24, 1fr);
+    grid-template-columns: repeat(var(--hours), 1fr);
     background-image:
         linear-gradient(to right, rgba(0, 0, 0, 0.35) 1px, transparent 1px),
         linear-gradient(to right, rgba(0, 0, 0, 0.14) 1px, transparent 1px);
     background-size:
-        calc(100% / 24) 100%,
-        calc(100% / 48) 100%;
+        calc(100% / var(--hours)) 100%,
+        calc(100% / (var(--hours) * 2)) 100%;
     background-repeat: repeat-x;
 }
 .timeline-hours span {
@@ -392,10 +402,7 @@ h3 {
 }
 
 .timeline-row {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    min-height: 64px;
-    border-bottom: 1px solid #eee;
+    min-height: 72px;
 }
 
 .timeline-sport {
@@ -413,9 +420,9 @@ h3 {
 
 .timeline-track {
     position: relative;
-    min-height: 64px;
+    min-height: 72px;
     background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px);
-    background-size: calc(100% / 24) 100%;
+    background-size: calc(100% / var(--hours)) 100%;
 }
 
 .event-block {
@@ -462,9 +469,14 @@ h3 {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 100px;
+    left: var(--label-w);
+    /* was 100px */
     right: 0;
     pointer-events: none;
+}
+
+.sport-swimming {
+    background: #0f766e;
 }
 
 #now-line {
