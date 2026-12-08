@@ -1,2 +1,4 @@
-dumy sheet
-show schools/leaderboard on refresh
+is the timeline good and how to improve
+can we have access to a copy of the sheet
+does it look too complicated
+what features are we missing
