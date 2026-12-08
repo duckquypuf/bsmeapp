@@ -790,3 +790,45 @@ h3 {
     background: #e2e8f0;
     color: #334155;
 }
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.schedule-header h2 {
+  margin: 0;
+  color: var(--school-blue-dark);
+  text-align: center;
+}
+
+.css-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--school-blue-dark);
+  background-color: #ffffff;
+  border: 1.5px solid var(--school-blue-dark);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  transition: transform 250ms ease;
+}
+
+.css-arrow-btn:hover {
+  background-color: var(--school-blue-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.css-arrow-btn:active {
+  transform: scale(0.95);
+}
+
+
+
