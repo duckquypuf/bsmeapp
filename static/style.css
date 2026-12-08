@@ -650,26 +650,6 @@ h3 {
     border-bottom-color: var(--school-red);
 }
 
-.school-hover-card {
-    position: absolute;
-    z-index: 999;
-    width: 295px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-top: 4px solid var(--school-red);
-    border-radius: 8px;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
-    padding: 0.9rem 1rem;
-    cursor: pointer;
-    animation: popoverFade 0.14s ease-out;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.school-hover-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22);
-}
-
 @keyframes popoverFade {
     from {
         opacity: 0;
@@ -679,95 +659,6 @@ h3 {
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-.hover-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding-bottom: 0.6rem;
-    margin-bottom: 0.6rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.hover-card-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--school-blue);
-    line-height: 1.25;
-}
-
-.hover-card-rank {
-    background: var(--school-blue);
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    white-space: nowrap;
-}
-
-.hover-card-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.4rem;
-    background: #f8fafc;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 0.5rem;
-    margin-bottom: 0.65rem;
-    text-align: center;
-}
-
-.hover-metric-val {
-    display: block;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #0f172a;
-}
-
-.hover-metric-lbl {
-    display: block;
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-
-.hover-card-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    font-size: 0.82rem;
-    margin-bottom: 0.7rem;
-}
-
-.hover-card-row {
-    display: flex;
-    justify-content: space-between;
-    color: #334155;
-}
-
-.hover-card-row span:first-child {
-    color: var(--text-muted);
-}
-
-.hover-card-cta {
-    display: block;
-    text-align: center;
-    background: #eef4f7;
-    color: var(--school-blue);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 0.45rem;
-    border-radius: 5px;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.school-hover-card:hover .hover-card-cta {
-    background: var(--school-red);
-    color: #fff;
 }
 
 /* Full School Profile Page (school.html) */
