@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ school.name }} | BSME 2027</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <img src="{{ url_for('static', filename='textures/st-chris-logo.png') }}" width="80" height="80">
+    <h1>BSME App 2027</h1>
+    <div id="live-clock">
+      <span id="live-time">--:--:--</span>
+      <span id="live-date">Loading...</span>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}" class="nav-link-btn">← Back to Standings</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="card-section">
+      <div class="school-profile-header">
+        <div>
+          <span class="rank-badge">Overall Rank #{{ school.position }}</span>
+          <h2 class="school-profile-title">{{ school.name }}</h2>
+        </div>
+        <div class="school-total-points">
+          <span class="points-value">{{ school.points }}</span>
+          <span class="points-label">Total Points</span>
+        </div>
+      </div>
+
+      <div class="stat-summary-grid">
+        <div class="stat-box">
+          <span class="stat-box-label">Overall Position</span>
+          <span class="stat-box-value">#{{ school.position }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box-label">Events Entered</span>
+          <span class="stat-box-value">{{ school.sports_breakdown | length }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box-label">Total Wins</span>
+          <span class="stat-box-value">{{ school.total_wins }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box-label">Win Rate</span>
+          <span class="stat-box-value">{{ school.win_rate }}%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <h3>Sport-by-Sport Breakdown</h3>
+      <table class="sport-table">
+        <thead>
+          <tr>
+            <th>Sport</th>
+            <th>Position</th>
+            <th>Wins</th>
+            <th>Draws</th>
+            <th>Losses</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in school.sports_breakdown %}
+          <tr>
+            <td data-label="Sport">{{ item.sport }}</td>
+            <td data-label="Position">#{{ item.position }}</td>
+            <td data-label="Wins">{{ item.wins }}</td>
+            <td data-label="Draws">{{ item.draws }}</td>
+            <td data-label="Losses">{{ item.losses }}</td>
+            <td data-label="Points">{{ item.points }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="empty-state">No sport breakdown available yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card-section">
+      <h3>Recent Match Activity</h3>
+      <ul class="activity-feed">
+        {% for match in school.recent_matches %}
+        <li class="activity-item">
+          <div class="activity-main">
+            <span class="activity-sport-tag">{{ match.sport }}</span>
+            <strong>{{ match.opponent }}</strong>
+            <span class="activity-score">({{ match.score }})</span>
+          </div>
+          <span class="activity-result result-{{ match.result | lower }}">{{ match.result }}</span>
+        </li>
+        {% else %}
+        <li class="empty-state">No recent matches recorded.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

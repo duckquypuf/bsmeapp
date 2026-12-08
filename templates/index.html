@@ -50,7 +50,13 @@
           {% for school in schools %}
           <tr>
             <td data-label="Position">{{ school.position }}</td>
-            <td data-label="School">{{ school.name }}</td>
+            <td data-label="School">
+              <a href="{{ url_for('school_detail', school_name=school.name) }}"
+                 class="school-trigger"
+                 data-school="{{ school.name }}">
+                {{ school.name }}
+              </a>
+            </td>
             <td data-label="Points">{{ school.points }}</td>
           </tr>
           {% else %}
@@ -81,7 +87,13 @@
           {% for standing in football_standings %}
             <tr>
               <td data-label="Position">{{ standing.position }}</td>
-              <td data-label="School">{{ standing.school }}</td>
+              <td data-label="School">
+                <a href="{{ url_for('school_detail', school_name=standing.school) }}"
+                   class="school-trigger"
+                   data-school="{{ standing.school }}">
+                  {{ standing.school }}
+                </a>
+              </td>
               <td data-label="GF">{{ standing.gf }}</td>
               <td data-label="GA">{{ standing.ga }}</td>
               <td data-label="Wins">{{ standing.wins }}</td>
@@ -112,13 +124,21 @@
               <div class="timeline-row"><div class="timeline-sport">Football</div><div class="timeline-track" data-sport="Football"></div></div>
               <div class="timeline-row"><div class="timeline-sport">Hockey</div><div class="timeline-track" data-sport="Hockey"></div></div>
               <div class="timeline-row"><div class="timeline-sport">Basketball</div><div class="timeline-track" data-sport="Basketball"></div></div>
-              <div class="timeline-row"><div class="timeline-sport">Swimming</div><div class="timeline-track" data-sport="Basketball"></div></div>
+              <div class="timeline-row"><div class="timeline-sport">Swimming</div><div class="timeline-track" data-sport="Swimming"></div></div>
             </div>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Floating Lichess-style School Preview Card -->
+  <div id="school-hover-card" class="school-hover-card" role="tooltip" hidden></div>
+
+  <!-- Safe JSON data injection for JS -->
+  <script id="school-profiles-data" type="application/json">
+    {{ school_profiles | tojson }}
+  </script>
 
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
