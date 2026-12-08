@@ -365,7 +365,7 @@ h3 {
 
 .timeline-header {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 100px 1fr;
     background: #ffffff;
     border-bottom: 1px solid #ddd;
     font-size: 0.8rem;
@@ -403,6 +403,10 @@ h3 {
 
 .timeline-row {
     min-height: 72px;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    min-height: 64px;
+    border-bottom: 1px solid #eee;
 }
 
 .timeline-sport {
@@ -449,6 +453,10 @@ h3 {
     box-sizing: border-box;
     border: 1.5px solid rgba(255, 255, 255, 0.4);
 }
+.event-block:hover {
+  filter: brightness(0.85);
+  transform: scale(1.02);
+}
 .event-block.past {
     opacity: 0.45;
 }
@@ -485,7 +493,7 @@ h3 {
     bottom: 0;
     width: 2px;
     background: var(--school-red);
-    z-index: 6;
+    z-index: 3;
 }
 
 /* Responsive Breakpoints */
