@@ -19,7 +19,15 @@
   <nav class="navbar">
     <div class="nav-links">
       <button data-page="overall">Overall Performance</button>
-      <button data-page="football">Football</button>
+        <div class="nav-dropdown" id="sports-dropdown">
+          <button type="button" class="nav-dropdown-btn" id="sports-dropdown-btn">Sports &#9662;</button>
+          <div class="nav-dropdown-menu" id="sports-dropdown-menu">
+            <button type="button" data-page="football">Football</button>
+            <button type="button" data-page="hockey">Hockey</button>
+            <button type="button" data-page="basketball">Basketball</button>
+            <button type="button" data-page="swimming">Swimming</button>
+          </div>
+        </div>
       <button data-page="schedule">Schedule</button>
     </div>
   </nav>
