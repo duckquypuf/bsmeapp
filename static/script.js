@@ -162,9 +162,9 @@ function updateNowLine() {
         block.classList.toggle('past', isToday && currentMins > endMins);
     });
 }
-
 /* Page / Tab Navigation */
-const TAB_IDS = ['overall', 'football', 'schedule'];
+const SPORT_TABS = ['football', 'hockey', 'basketball', 'swimming'];
+const TAB_IDS = ['overall', ...SPORT_TABS, 'schedule'];
 
 function showPage(pageName) {
     const targetId = TAB_IDS.includes(pageName) ? pageName : 'overall';
@@ -180,8 +180,25 @@ function showPage(pageName) {
         btn.classList.toggle('active', btn.dataset.page === targetId);
     });
 
+    const sportsBtn = document.getElementById('sports-dropdown-btn');
+    if (sportsBtn) {
+        sportsBtn.classList.toggle('active', SPORT_TABS.includes(targetId));
+    }
+
+    document.getElementById('sports-dropdown')?.classList.remove('open');
     localStorage.setItem('bsmeActivePage', targetId);
 }
+
+document.getElementById('sports-dropdown-btn')?.addEventListener('click', e => {
+    e.stopPropagation();
+    document.getElementById('sports-dropdown')?.classList.toggle('open');
+});
+
+document.addEventListener('click', e => {
+    if (!e.target.closest('#sports-dropdown')) {
+        document.getElementById('sports-dropdown')?.classList.remove('open');
+    }
+});
 
 document.querySelector('.nav-links')?.addEventListener('click', e => {
     const btn = e.target.closest('button[data-page]');
